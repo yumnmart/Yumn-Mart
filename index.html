@@ -51,7 +51,7 @@ async function loadProducts(){const {data,error}=await sb.from('products').selec
 function renderProducts(){const list=products.filter(p=>activeFilter==='All'||p.category===activeFilter);$('productGrid').innerHTML=list.length?list.map(p=>'<article class="product"><div class="product-img">'+(p.image_url?'<img loading="lazy" src="'+safe(p.image_url)+'" alt="'+safe(p.name)+'">':'🛍️')+'</div><div class="product-info"><h3>'+safe(p.name)+'</h3><p>'+safe(p.description||p.category||'Yumn Mart Product')+'</p><div class="price">'+money(p.price)+'</div><div class="product-actions"><button class="add" onclick="addToCart(\''+p.id+'\')">Add to Cart</button><button class="buy" onclick="quickBuy(\''+p.id+'\')">Buy Now</button></div></div></article>').join(''):''}
 function filterProducts(category,el){activeFilter=category;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderProducts()}
 function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const x=cart.find(y=>y.id===id);if(x)x.qty++;else cart.push({id,qty:1});updateCart();}
-function quickBuy(id){addToCart(id)}
+function quickBuy(id){addToCart(id);openCart();setTimeout(()=>goToCheckout(),150)}
 function goToCheckout(){if(!cart.length){alert('অর্ডার করার আগে কার্টে পণ্য যোগ করুন।');return}$('checkoutForm').scrollIntoView({behavior:'smooth',block:'start'})}
 function changeQty(id,delta){const x=cart.find(y=>y.id===id);if(!x)return;x.qty+=delta;if(x.qty<1)cart=cart.filter(y=>y.id!==id);updateCart()}
 function subtotal(){return cart.reduce((s,x)=>s+Number(products.find(p=>p.id===x.id)?.price||0)*x.qty,0)}

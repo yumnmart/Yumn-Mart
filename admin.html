@@ -80,13 +80,14 @@ label{display:block;font-size:14px;margin:11px 0 5px}input,select,textarea{width
 #adminArea .dash-search-btn:active{transform:scale(.97)}
 @media(max-width:650px){#adminArea .dash-search{gap:5px!important;padding:4px 6px!important}#adminArea .dash-search-btn{padding:9px 10px;font-size:12px}}
 
-/* Standalone admin page: keep the customer storefront out of the admin login view */
+/* Standalone admin page: hide storefront but keep admin dashboard and login visible */
 body.admin-page>header,
-body.admin-page>main,
 body.admin-page>footer,
 body.admin-page>.whatsapp,
 body.admin-page>.facebook-page,
 body.admin-page>.scroll-top{display:none!important}
+body.admin-page>main{display:block!important;min-height:100vh}
+body.admin-page>main>*:not(#adminArea):not(#adminAuthModal):not(#passwordResetModal){display:none!important}
 body.admin-page>.modal:not(#adminAuthModal):not(#passwordResetModal),
 body.admin-page>.image-viewer{display:none!important}
 body.admin-page{min-height:100vh;background:#f4f6fc!important}

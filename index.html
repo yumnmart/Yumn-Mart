@@ -25,6 +25,8 @@ label{display:block;font-size:14px;margin:11px 0 5px}input,select,textarea{width
 #adminArea .dash-shell.menu-open .dash-menu-backdrop{display:block}
 #adminArea .dash-sidebar .dash-nav button{cursor:pointer}
 
+/* Keep the customer header pinned at the top while scrolling */
+header{position:sticky!important;top:0!important;left:0;right:0;width:100%;z-index:1000}
 /* Mobile responsive refinements */
 html,body{max-width:100%;overflow-x:hidden}
 img,svg{max-width:100%}

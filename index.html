@@ -107,7 +107,12 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   #adminArea .status-layout{flex-direction:column}
 }
 
-\n/* Keep social links beside Home only; hide the old floating links. */\nbody> .facebook-page,body> .whatsapp{display:none!important}\nheader nav .nav-social{position:static!important;right:auto!important;bottom:auto!important;display:inline-flex!important;flex:0 0 28px;width:28px;height:28px;min-width:28px;min-height:28px;margin-left:-15px;border:1.5px solid #fff;border-radius:50%;box-shadow:none;z-index:auto;vertical-align:middle}\nheader nav .facebook-page{background:#1877f2;color:#fff}\nheader nav .whatsapp{background:#20c766;color:#fff}\nheader nav .nav-social svg{width:17px;height:17px}\n@media(max-width:600px){header nav .nav-social{width:25px;height:25px;min-width:25px;min-height:25px;flex-basis:25px;margin-left:-16px}header nav .nav-social svg{width:15px;height:15px}}\n</style>
+
+/* Keep social links beside Home only; hide duplicate floating links. */
+body > a.facebook-page,body > a.whatsapp{display:none!important}
+header nav .nav-social{position:static!important;right:auto!important;bottom:auto!important;display:inline-flex!important;flex:0 0 28px;width:28px;height:28px;min-width:28px;min-height:28px;margin-left:-15px;border:1.5px solid #fff;border-radius:50%;box-shadow:none;z-index:auto;vertical-align:middle}\nheader nav .facebook-page{background:#1877f2;color:#fff}\nheader nav .whatsapp{background:#20c766;color:#fff}\nheader nav .nav-social svg{width:17px;height:17px}
+@media(max-width:600px){header nav .nav-social{width:25px;height:25px;min-width:25px;min-height:25px;flex-basis:25px;margin-left:-16px}header nav .nav-social svg{width:15px;height:15px}}
+</style>
 <style id="admin-menu-final-fix">
 /* Keep the requested Admin navigation permanently visible */
 #adminArea .dash-shell{display:flex!important;min-height:100vh!important}

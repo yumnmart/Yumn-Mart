@@ -79,6 +79,19 @@ label{display:block;font-size:14px;margin:11px 0 5px}input,select,textarea{width
 #adminArea .dash-search-btn{flex:0 0 auto;border:0;border-radius:8px;background:#5947e8;color:#fff;font-weight:700;padding:9px 13px;font-size:13px;cursor:pointer;white-space:nowrap}
 #adminArea .dash-search-btn:active{transform:scale(.97)}
 @media(max-width:650px){#adminArea .dash-search{gap:5px!important;padding:4px 6px!important}#adminArea .dash-search-btn{padding:9px 10px;font-size:12px}}
+
+/* Standalone admin page: keep the customer storefront out of the admin login view */
+body.admin-page>header,
+body.admin-page>main,
+body.admin-page>footer,
+body.admin-page>.whatsapp,
+body.admin-page>.facebook-page,
+body.admin-page>.scroll-top{display:none!important}
+body.admin-page>.modal:not(#adminAuthModal):not(#passwordResetModal),
+body.admin-page>.image-viewer{display:none!important}
+body.admin-page{min-height:100vh;background:#f4f6fc!important}
+body.admin-page>#adminAuthModal{z-index:200!important}
+body.admin-page>#passwordResetModal{z-index:210!important}
 </style></head>
 <body class="admin-page">
 <header><div class="wrap nav"><a class="brand" href="#" aria-label="Yumn Mart Home"><img class="brand-logo" src="./yumn-mart-logo.png?v=614fa7bca0c0" alt="Yumn Mart — Your Choice, Our Promise"></a><nav><a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#about">About</a></nav><div class="nav-actions"><select id="languageSelect" class="language-select" aria-label="Select language" onchange="setPageLanguage(this.value)"><option value="bn">বাংলা</option><option value="en">English</option></select><button id="cartBtn" class="cartbtn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button><a class="track-nav-btn" href="#orderTracking" aria-label="Track Order">📦 Track Order</a></div></div></header>

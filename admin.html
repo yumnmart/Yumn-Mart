@@ -26,48 +26,50 @@ label{display:block;font-size:14px;margin:11px 0 5px}input,select,textarea{width
 #adminArea .dash-sidebar .dash-nav button{cursor:pointer}
 </style>
 <style id="admin-menu-final-fix">
-/* Responsive admin layout: desktop sidebar, mobile slide-out navigation */
+/* Clean admin dashboard layout */
+#adminArea{position:fixed!important;inset:0!important;z-index:999!important;overflow:auto!important;background:#f4f6fc!important}
 #adminArea .dash-shell{display:flex!important;min-height:100vh!important}
-#adminArea .dash-sidebar{display:flex!important;position:fixed!important;top:0!important;left:0!important;bottom:0!important;width:270px!important;max-width:85vw!important;height:100vh!important;height:100dvh!important;min-height:100vh!important;z-index:1002!important;transform:none!important;visibility:visible!important;transition:transform .25s ease!important;overflow-y:auto!important;box-shadow:4px 0 18px rgba(0,0,0,.12)!important}
-#adminArea .dash-main{min-width:0!important;width:calc(100% - 270px)!important;margin-left:270px!important;flex:1 1 auto!important}
-#adminArea .dash-menu-backdrop{display:none!important}
-#adminArea .dash-menu{display:none!important}
+#adminArea .dash-sidebar{display:flex!important;position:fixed!important;inset:0 auto 0 0!important;width:250px!important;height:100vh!important;height:100dvh!important;z-index:1004!important;transform:translateX(-110%)!important;visibility:hidden!important;transition:transform .22s ease,visibility .22s ease!important;overflow-y:auto!important;background:#151e32!important;opacity:1!important}
+#adminArea .dash-shell.menu-open .dash-sidebar{transform:translateX(0)!important;visibility:visible!important}
+#adminArea .dash-main{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;margin:0!important}
+#adminArea .dash-topbar{position:sticky!important;top:0!important;z-index:1001!important;display:flex!important;height:64px!important;padding:8px 14px!important;gap:10px!important;background:#fff!important}
+#adminArea .dash-menu{display:inline-flex!important;flex:0 0 42px!important;width:42px!important;height:42px!important;align-items:center!important;justify-content:center!important;border:0!important;border-radius:9px!important;background:#f0f2f8!important;color:#263248!important;font-size:24px!important;line-height:1!important;padding:0!important;position:relative!important;z-index:1006!important}
+#adminArea .dash-search{display:flex!important;align-items:center!important;gap:6px!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;padding:6px 10px!important}
+#adminArea .dash-search input{width:100%!important;min-width:0!important;font-size:14px!important}
+#adminArea .dash-user{flex:0 0 auto!important;margin-left:0!important;gap:7px!important;white-space:nowrap!important}
+#adminArea .dash-content{width:100%!important;max-width:1600px!important;margin:0 auto!important;padding:20px!important}
+#adminArea .dash-menu-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:1003!important;background:rgba(15,23,42,.48)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#adminArea .dash-shell.menu-open .dash-menu-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 #adminArea .dash-sidebar .dash-nav button{cursor:pointer!important}
+@media(min-width:900px){
+ #adminArea .dash-sidebar{transform:translateX(0)!important;visibility:visible!important;position:sticky!important;top:0!important;flex:0 0 250px!important}
+ #adminArea .dash-main{width:calc(100% - 250px)!important}
+ #adminArea .dash-menu{display:none!important}
+ #adminArea .dash-menu-backdrop{display:none!important}
+}
 @media(max-width:650px){
  #adminArea .dash-shell{display:block!important;min-height:100vh!important}
- #adminArea .dash-sidebar{display:flex!important;position:fixed!important;top:0!important;left:0!important;right:auto!important;bottom:0!important;width:min(285px,86vw)!important;max-width:86vw!important;height:100vh!important;height:100dvh!important;min-height:100vh!important;max-height:none!important;z-index:1004!important;transform:translateX(-110%)!important;visibility:hidden!important;transition:transform .25s ease,visibility .25s ease!important;overflow-y:auto!important;border-radius:0 16px 16px 0}
- #adminArea .dash-shell.menu-open .dash-sidebar{transform:translateX(0)!important;visibility:visible!important}
- #adminArea .dash-main{display:block!important;width:100%!important;margin:0!important;min-width:0!important}
- #adminArea .dash-topbar{position:sticky;top:0;z-index:1001;height:62px!important;padding:8px 10px!important;gap:8px!important}
- #adminArea .dash-menu{display:inline-flex!important;flex:0 0 40px;position:relative;z-index:1006;width:40px!important;height:40px!important;border:0!important;border-radius:9px!important;background:#f0f2f8!important;color:#263248!important;font-size:23px!important;align-items:center!important;justify-content:center!important}
- #adminArea .dash-search{min-width:0!important;flex:1!important;padding:4px 8px!important;display:flex;align-items:center;gap:4px}
- #adminArea .dash-search input{min-width:0!important;width:100%!important;padding:8px 4px!important;font-size:13px!important}
- #adminArea .dash-user{gap:6px!important;font-size:12px!important;white-space:nowrap}
+ #adminArea .dash-sidebar{width:min(280px,86vw)!important;max-width:86vw!important;position:fixed!important;left:0!important;top:0!important;bottom:0!important;right:auto!important;border-radius:0 14px 14px 0!important}
+ #adminArea .dash-main{width:100%!important;margin:0!important}
+ #adminArea .dash-topbar{height:62px!important;padding:7px 9px!important;gap:7px!important}
+ #adminArea .dash-menu{display:inline-flex!important;flex:0 0 38px!important;width:38px!important;height:40px!important}
+ #adminArea .dash-search{padding:4px 7px!important;font-size:13px!important}
+ #adminArea .dash-search input{font-size:13px!important;padding:7px 3px!important}
+ #adminArea .dash-user{font-size:12px!important;gap:5px!important}
  #adminArea .dash-avatar{width:32px!important;height:32px!important}
- #adminArea .dash-content{padding:12px!important}
- #adminArea .dash-heading{align-items:flex-start!important;gap:6px!important;flex-direction:column!important;margin-bottom:14px!important}
- #adminArea .dash-heading h1{font-size:24px!important}
- #adminArea .dash-date{font-size:11px!important}
+ #adminArea .dash-content{padding:13px!important}
+ #adminArea .dash-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;margin-bottom:13px!important}
+ #adminArea .dash-heading h1{font-size:25px!important}
  #adminArea .dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
- #adminArea .dash-stat{padding:11px!important;gap:8px!important;min-width:0}
- #adminArea .dash-stat>span{width:34px!important;height:34px!important;flex:0 0 34px;font-size:16px!important}
- #adminArea .dash-stat b{font-size:18px!important;overflow-wrap:anywhere}
+ #adminArea .dash-stat{min-width:0!important;padding:11px!important;gap:8px!important}
+ #adminArea .dash-stat>span{width:34px!important;height:34px!important;flex:0 0 34px!important;font-size:16px!important}
+ #adminArea .dash-stat b{font-size:18px!important;overflow-wrap:anywhere!important}
  #adminArea .dash-stat small{font-size:11px!important}
  #adminArea .dash-panels{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
- #adminArea .dash-card,#adminArea .panel{padding:13px!important;min-width:0!important}
- #adminArea .dash-section-title{align-items:flex-start;gap:8px;flex-wrap:wrap}
- #adminArea .dash-table-wrap{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+ #adminArea .dash-card,#adminArea .panel{min-width:0!important;padding:13px!important}
+ #adminArea .dash-table-wrap{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
  #adminArea .dash-table{min-width:620px!important}
- #adminArea .admin-order-filters{gap:8px!important;padding:9px!important}
- #adminArea .admin-order-filters input,#adminArea .admin-order-filters select{width:100%!important;min-width:0!important}
- #adminArea .admin-row{align-items:flex-start!important;flex-wrap:wrap!important;gap:8px!important}
- #adminArea .admin-row>div{min-width:0;overflow-wrap:anywhere}
- #adminArea .admin-row button{max-width:100%}
  #adminArea .admin-grid,#adminArea .area-form{grid-template-columns:minmax(0,1fr)!important}
- #adminArea input,#adminArea select,#adminArea textarea{max-width:100%;min-width:0}
- #adminArea .dash-menu-backdrop{display:block!important;position:fixed!important;inset:0!important;background:rgba(15,23,42,.48)!important;z-index:1003!important;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
- #adminArea .dash-shell.menu-open .dash-menu-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
- #adminArea .dash-sidebar .dash-help{margin-top:auto!important}
 }
 </style></head>
 <body class="admin-page">

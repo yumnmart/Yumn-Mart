@@ -302,4 +302,27 @@ document.addEventListener('mouseover',function(e){
 document.addEventListener('animationend',function(e){
  if(e.animationName==='yumnMartBounce') e.target.classList.remove('yumn-bounce-now');
 });
-</script></body></html>
+</script>
+<style id="yumn-hover-bounce-fix">
+/* Desktop mouse hover: restart bounce every time the pointer enters */
+@keyframes yumnHoverBounceFix {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-9px) scale(1.025); }
+  65% { transform: translateY(2px) scale(.99); }
+  100% { transform: translateY(0) scale(1); }
+}
+@media (hover: hover) and (pointer: fine) {
+  #categories .section-head h2:hover,
+  #products .section-head h2:hover,
+  #about .section-head h2:hover,
+  #about .why-title:hover,
+  .hero h1:hover,
+  .section-head small:hover,
+  #productGrid .product:hover,
+  #categories .category:hover {
+    animation: yumnHoverBounceFix .65s ease both !important;
+    cursor: pointer;
+  }
+}
+</style>
+</body></html>

@@ -127,6 +127,26 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .product-actions button{padding:7px 6px;font-size:11px}
 .product-details-btn{padding:7px 6px;font-size:11px;margin-top:7px}
 @media(max-width:480px){.product-img{height:195px}.product-info{padding:9px}.product-info h3{font-size:13px}.product-info .price,.product .price{font-size:13px}.product-actions button,.product-details-btn{font-size:10px;padding:6px 5px}}
+
+/* Gentle bounce feedback when headlines or product/category cards are touched */
+@keyframes yumnTapBounce{
+  0%,100%{transform:translateY(0) scale(1)}
+  30%{transform:translateY(-7px) scale(1.025)}
+  55%{transform:translateY(2px) scale(.99)}
+  75%{transform:translateY(-3px) scale(1.01)}
+}
+.section-head h2:active,.hero h1:active,.category:active,.product:active{
+  animation:yumnTapBounce .48s ease;
+}
+@media(hover:hover){
+  .section-head h2:hover,.hero h1:hover,.category:hover,.product:hover{
+    animation:yumnTapBounce .48s ease;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .section-head h2:active,.hero h1:active,.category:active,.product:active,
+  .section-head h2:hover,.hero h1:hover,.category:hover,.product:hover{animation:none}
+}
 </style>
 <style id="admin-menu-final-fix">
 /* Keep the requested Admin navigation permanently visible */

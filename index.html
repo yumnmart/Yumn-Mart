@@ -609,3 +609,45 @@ footer{background:#17140f;color:#e9dfca;padding:24px 0;text-align:center;font-si
 #categories .category:hover .category-photo.category-3d{background:radial-gradient(circle at 28% 18%,#fffdf5 0%,#f7e9c9 54%,#e6cf9e 100%)!important;transform:translateY(-2px)}
 @media(max-width:480px){#categories .category-photo.category-3d{flex-basis:54px;width:54px!important;height:54px!important}}
 </style>
+<style id="yumn-bengali-product-button-fit-v1">
+/* Keep translated Bengali labels fully inside both product action buttons */
+#productGrid .product-actions{
+  display:flex!important;
+  align-items:stretch!important;
+  gap:6px!important;
+  min-width:0!important;
+}
+#productGrid .product-actions button{
+  box-sizing:border-box!important;
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:42px!important;
+  max-height:none!important;
+  padding:6px 4px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  line-height:1.25!important;
+  font-size:clamp(10px,1.15vw,12px)!important;
+}
+@media(max-width:650px){
+  #productGrid .product-actions{gap:5px!important}
+  #productGrid .product-actions button{
+    min-height:40px!important;
+    padding:5px 3px!important;
+    font-size:clamp(9px,2.65vw,11px)!important;
+    line-height:1.25!important;
+  }
+}
+@media(max-width:360px){
+  #productGrid .product-actions button{font-size:9px!important;min-height:40px!important}
+}
+</style>

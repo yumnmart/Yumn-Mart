@@ -159,21 +159,25 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  #adminArea .dash-sidebar .dash-help{margin-top:24px!important}
 }
 </style><style id="yumn-policy-styles">footer .yumn-policy-footer{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5!important;width:min(900px,100%)!important;margin:0 auto 24px!important;text-align:left!important;color:#eee!important}footer .yumn-policy-footer h3{display:block!important;color:#e4c36e!important;text-align:center!important;margin:0 0 14px!important}footer .yumn-policy-footer details{display:block!important;visibility:visible!important;border:1px solid #806a3d!important;border-radius:8px!important;margin:8px 0!important;padding:12px!important;background:#17130f!important;color:#fff!important}footer .yumn-policy-footer summary{display:list-item!important;color:#f0d27d!important;cursor:pointer!important;font-weight:700!important}footer .yumn-policy-footer details p,footer .yumn-policy-footer details li{color:#fff!important;line-height:1.7!important}footer .yumn-policy-footer .yumn-policy-whatsapp{color:#65e6a0!important;display:inline-block!important;margin-top:12px!important}@media(max-width:600px){footer .yumn-policy-footer{width:100%!important}footer .yumn-policy-footer details{padding:10px!important}footer .yumn-policy-footer summary{font-size:13px!important}}</style><style id="yumn-footer-redesign-css">
-footer.yumn-footer-redesign{background:#17130f!important;color:#f4ead6!important;padding:0!important;text-align:left!important;line-height:1.6!important}
+footer.yumn-footer-redesign{background:#17130f!important;color:#e8bd55!important;padding:0!important;text-align:left!important;line-height:1.6!important}
 footer.yumn-footer-redesign .wrap{box-sizing:border-box!important;width:min(100%,1100px)!important;margin:0 auto!important;padding:0 14px!important}
-.yumn-footer-brand{padding:0 0 20px!important}
-.yumn-footer-logo{font-size:22px!important;font-weight:700!important;letter-spacing:.35px!important;color:#e8bd55!important}
-.yumn-footer-brand p{margin:12px 0 0!important;color:#f4ead6!important;font-size:14px!important}
 .yumn-footer-divider{height:1px!important;width:100%!important;background:#725a31!important}
 .yumn-footer-policies{padding:22px 0 20px!important}
-.yumn-footer-policies h3{margin:0 0 14px!important;color:#f4ead6!important;font-size:18px!important;font-weight:700!important}
+.yumn-footer-policies h3{margin:0 0 14px!important;color:#e8bd55!important;font-size:18px!important;font-weight:700!important}
 .yumn-footer-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:24px!important;row-gap:12px!important}
-.yumn-footer-grid a{display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;color:#f4ead6!important;text-decoration:none!important;font-size:13px!important;padding:2px 0!important}
-.yumn-footer-grid a:hover{color:#e8bd55!important}
-.yumn-footer-grid a span{color:#e8bd55!important;font-size:22px!important;line-height:1!important}
+.yumn-footer-grid details{min-width:0!important;color:#e8bd55!important;border:0!important}
+.yumn-footer-grid summary{cursor:pointer!important;list-style:none!important;display:flex!important;align-items:center!important;gap:9px!important;color:#e8bd55!important;font-size:13px!important;font-weight:600!important;padding:3px 0!important}
+.yumn-footer-grid summary::-webkit-details-marker{display:none!important}
+.yumn-footer-grid summary:before{content:'›';color:#e8bd55!important;font-size:22px!important;line-height:1!important}
+.yumn-footer-grid details[open] summary:before{content:'⌄'}
+.yumn-policy-content{grid-column:1/-1!important;margin:8px 0 12px!important;padding:12px!important;border-left:2px solid #a9873e!important;background:#211b13!important;color:#f4ead6!important;font-size:13px!important}
+.yumn-policy-content h4{margin:0 0 8px!important;color:#e8bd55!important;font-size:14px!important}
+.yumn-policy-content p{margin:6px 0!important}
+.yumn-policy-content ul{margin:6px 0 0!important;padding-left:20px!important}
+.yumn-policy-content li{margin:5px 0!important}
 .yumn-footer-bottom-divider{margin-bottom:14px!important}
 footer.yumn-footer-redesign #footerCopyright{padding:0 0 14px!important;text-align:center!important;color:#d5c9b5!important;font-size:12px!important}
-@media(max-width:600px){footer.yumn-footer-redesign .wrap{padding:0 14px!important}.yumn-footer-brand{padding-bottom:18px!important}.yumn-footer-policies{padding:18px 0!important}.yumn-footer-grid{column-gap:12px!important;row-gap:12px!important}.yumn-footer-grid a{font-size:12px!important;line-height:1.45!important}.yumn-footer-policies h3{font-size:17px!important}}
+@media(max-width:600px){footer.yumn-footer-redesign .wrap{padding:0 14px!important}.yumn-footer-policies{padding:18px 0!important}.yumn-footer-grid{column-gap:12px!important;row-gap:10px!important}.yumn-footer-grid summary{font-size:12px!important;line-height:1.45!important}.yumn-policy-content{font-size:12px!important;padding:10px!important}.yumn-footer-policies h3{font-size:17px!important}}
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#" aria-label="Yumn Mart Home"><img class="brand-logo" src="./yumn-mart-logo.png?v=614fa7bca0c0" alt="Yumn Mart — Your Choice, Our Promise"></a><nav><a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#about">About</a></nav><div class="nav-actions"><select id="languageSelect" class="language-select" aria-label="Select language" onchange="setPageLanguage(this.value)"><option value="bn">বাংলা</option><option value="en">English</option></select><button id="cartBtn" class="cartbtn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button><a class="track-nav-btn" href="#orderTracking" aria-label="Track Order">📦 Track Order</a></div></div></header>
@@ -189,19 +193,19 @@ footer.yumn-footer-redesign #footerCopyright{padding:0 0 14px!important;text-ali
   <div class="yumn-footer-divider"></div>
   <section class="yumn-footer-policies" aria-label="Customer Policies">
     <h3>Customer Policies</h3>
-    <nav class="yumn-footer-grid">
-      <a href="#" onclick="openYumnPolicy(0);return false"><span>›</span> Privacy Policy</a>
-      <a href="#" onclick="openYumnPolicy(1);return false"><span>›</span> Terms &amp; Conditions</a>
-      <a href="#" onclick="openYumnPolicy(2);return false"><span>›</span> Return &amp; Refund Policy</a>
-      <a href="#" onclick="openYumnPolicy(3);return false"><span>›</span> Delivery Policy</a>
-      <a href="#" onclick="openYumnPolicy(4);return false"><span>›</span> Order Cancellation</a>
-      <a href="#" onclick="openYumnPolicy(5);return false"><span>›</span> Payment Policy</a>
-    </nav>
+    <div class="yumn-footer-grid">
+      <details><summary>Privacy Policy</summary><div class="yumn-policy-content"><h4>গোপনীয়তা নীতি</h4><p>Yumn Mart আপনার ব্যক্তিগত তথ্যের গোপনীয়তা রক্ষা করতে প্রতিশ্রুতিবদ্ধ।</p><ul><li>অর্ডারের জন্য নাম, ফোন নম্বর ও ঠিকানা নেওয়া হবে।</li><li>তথ্য শুধুমাত্র অর্ডার প্রসেস ও ডেলিভারির কাজে ব্যবহার হবে।</li><li>আপনার ব্যক্তিগত তথ্য অনুমতি ছাড়া বিক্রি বা প্রকাশ করা হবে না।</li></ul></div></details>
+      <details><summary>Terms &amp; Conditions</summary><div class="yumn-policy-content"><h4>ব্যবহারের শর্তাবলি</h4><ul><li>অর্ডারের সময় সঠিক তথ্য প্রদান করতে হবে।</li><li>পণ্যের ছবি ও বাস্তব পণ্যে সামান্য পার্থক্য থাকতে পারে।</li><li>ভুল বা অসম্পূর্ণ তথ্যের কারণে ডেলিভারি সমস্যা হলে Yumn Mart দায়ী থাকবে না।</li><li>প্রয়োজন অনুযায়ী কর্তৃপক্ষ নীতিমালা পরিবর্তন করতে পারবে।</li></ul></div></details>
+      <details><summary>Return &amp; Refund Policy</summary><div class="yumn-policy-content"><h4>পণ্য ফেরত ও টাকা ফেরত</h4><ul><li>ভুল পণ্য বা ক্ষতিগ্রস্ত পণ্য পেলে WhatsApp যোগাযোগ করুন।</li><li>পণ্য হাতে পাওয়ার পর দ্রুত অভিযোগ জানাতে হবে।</li><li>যাচাই শেষে প্রযোজ্য ক্ষেত্রে পণ্য পরিবর্তন বা টাকা ফেরতের ব্যবস্থা করা হবে।</li><li>ব্যবহৃত বা ক্ষতিগ্রস্ত পণ্যের ক্ষেত্রে ফেরত গ্রহণ নাও করা হতে পারে।</li></ul></div></details>
+      <details><summary>Delivery Policy</summary><div class="yumn-policy-content"><h4>ডেলিভারি নীতিমালা</h4><ul><li>বাংলাদেশের নির্ধারিত এলাকায় ডেলিভারি দেওয়া হবে।</li><li>ডেলিভারি চার্জ অর্ডার ও এলাকার ভিত্তিতে নির্ধারিত হবে।</li><li>ডেলিভারির সম্ভাব্য সময় কাস্টমারকে জানানো হবে।</li><li>অনাকাঙ্ক্ষিত কারণে ডেলিভারি বিলম্ব হতে পারে।</li></ul></div></details>
+      <details><summary>Order Cancellation</summary><div class="yumn-policy-content"><h4>অর্ডার বাতিলের নিয়ম</h4><ul><li>অর্ডার প্রসেস হওয়ার আগে বাতিলের অনুরোধ করা যাবে।</li><li>পণ্য পাঠানো হয়ে গেলে বাতিল করা নাও যেতে পারে।</li><li>অর্ডার বাতিলের জন্য WhatsApp বা ফোনে যোগাযোগ করুন।</li></ul></div></details>
+      <details><summary>Payment Policy</summary><div class="yumn-policy-content"><h4>পেমেন্ট নীতিমালা</h4><ul><li>Cash on Delivery সুবিধা প্রযোজ্য এলাকায় পাওয়া যাবে।</li><li>পণ্য গ্রহণের সময় নির্ধারিত মূল্য পরিশোধ করতে হবে।</li><li>অতিরিক্ত ডেলিভারি চার্জ থাকলে অর্ডারের সময় জানানো হবে।</li></ul></div></details>
+    </div>
   </section>
   <div class="yumn-footer-divider yumn-footer-bottom-divider"></div>
   <div id="footerCopyright">© <span id="year"></span> Yumn Mart. All rights reserved.<br>WhatsApp Support: 01717827633</div>
 </div></footer>
-<div id="yumnPolicyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="yumnPolicyTitle" onclick="if(event.target===this)closeYumnPolicy()"><div class="dialog yumn-policy-dialog"><button type="button" class="yumn-policy-close" onclick="closeYumnPolicy()" aria-label="Close">×</button><h2 id="yumnPolicyTitle"></h2><div id="yumnPolicyBody"></div><a class="yumn-policy-whatsapp" href="https://wa.me/8801717827633" target="_blank" rel="noopener">WhatsApp: 01717827633</a></div></div>
+
 <script>
 const yumnPolicies=[
 {title:'1. Privacy Policy',bn:'গোপনীয়তা নীতি',items:['Yumn Mart আপনার ব্যক্তিগত তথ্যের গোপনীয়তা রক্ষা করতে প্রতিশ্রুতিবদ্ধ।','অর্ডারের জন্য নাম, ফোন নম্বর ও ঠিকানা নেওয়া হবে।','তথ্য শুধুমাত্র অর্ডার প্রসেস ও ডেলিভারির কাজে ব্যবহার হবে।','আপনার ব্যক্তিগত তথ্য অনুমতি ছাড়া বিক্রি বা প্রকাশ করা হবে না।']},

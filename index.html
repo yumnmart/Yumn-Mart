@@ -358,6 +358,36 @@ function setPageLanguage(lang){
  const login=$('#adminAuthForm button');if(login)login.textContent=t.login;
  const aboutEyebrow=document.querySelector('#about .eyebrow');if(aboutEyebrow)aboutEyebrow.textContent=t.why;
  const footYear=document.querySelector('#footerCopyright #year');if(footYear)footYear.textContent=new Date().getFullYear();
+ const policyLanguage={
+ bn:{heading:'কাস্টমার নীতিমালা',titles:['গোপনীয়তা নীতি','ব্যবহারের শর্তাবলি','পণ্য ফেরত ও টাকা ফেরত','ডেলিভারি নীতিমালা','অর্ডার বাতিলের নিয়ম','পেমেন্ট নীতিমালা'],body:[
+ ['Yumn Mart আপনার ব্যক্তিগত তথ্যের গোপনীয়তা রক্ষা করতে প্রতিশ্রুতিবদ্ধ।','অর্ডারের জন্য নাম, ফোন নম্বর ও ঠিকানা নেওয়া হবে।','তথ্য শুধুমাত্র অর্ডার প্রসেস ও ডেলিভারির কাজে ব্যবহার হবে।','আপনার ব্যক্তিগত তথ্য অনুমতি ছাড়া বিক্রি বা প্রকাশ করা হবে না।'],
+ ['অর্ডারের সময় সঠিক তথ্য প্রদান করতে হবে।','পণ্যের ছবি ও বাস্তব পণ্যে সামান্য পার্থক্য থাকতে পারে।','ভুল বা অসম্পূর্ণ তথ্যের কারণে ডেলিভারি সমস্যা হলে Yumn Mart দায়ী থাকবে না।','প্রয়োজন অনুযায়ী কর্তৃপক্ষ নীতিমালা পরিবর্তন করতে পারবে।'],
+ ['ভুল পণ্য বা ক্ষতিগ্রস্ত পণ্য পেলে WhatsApp যোগাযোগ করুন।','পণ্য হাতে পাওয়ার পর দ্রুত অভিযোগ জানাতে হবে।','যাচাই শেষে প্রযোজ্য ক্ষেত্রে পণ্য পরিবর্তন বা টাকা ফেরতের ব্যবস্থা করা হবে।','ব্যবহৃত বা ক্ষতিগ্রস্ত পণ্যের ক্ষেত্রে ফেরত গ্রহণ নাও করা হতে পারে।'],
+ ['বাংলাদেশের নির্ধারিত এলাকায় ডেলিভারি দেওয়া হবে।','ডেলিভারি চার্জ অর্ডার ও এলাকার ভিত্তিতে নির্ধারিত হবে।','ডেলিভারির সম্ভাব্য সময় কাস্টমারকে জানানো হবে।','অনাকাঙ্ক্ষিত কারণে ডেলিভারি বিলম্ব হতে পারে।'],
+ ['অর্ডার প্রসেস হওয়ার আগে বাতিলের অনুরোধ করা যাবে।','পণ্য পাঠানো হয়ে গেলে বাতিল করা নাও যেতে পারে।','অর্ডার বাতিলের জন্য WhatsApp বা ফোনে যোগাযোগ করুন।'],
+ ['Cash on Delivery সুবিধা প্রযোজ্য এলাকায় পাওয়া যাবে।','পণ্য গ্রহণের সময় নির্ধারিত মূল্য পরিশোধ করতে হবে।','অতিরিক্ত ডেলিভারি চার্জ থাকলে অর্ডারের সময় জানানো হবে।']
+ ]},
+ en:{heading:'Customer Policies',titles:['Privacy Policy','Terms & Conditions','Return & Refund Policy','Delivery Policy','Order Cancellation','Payment Policy'],body:[
+ ['Yumn Mart is committed to protecting the privacy of your personal information.','Your name, phone number and address will be collected to process orders.','Your information will only be used for order processing and delivery.','Your personal information will not be sold or disclosed without your permission.'],
+ ['You must provide accurate information when placing an order.','There may be slight differences between product photos and the actual product.','Yumn Mart is not responsible for delivery issues caused by incorrect or incomplete information.','Management may update these policies when necessary.'],
+ ['If you receive an incorrect or damaged product, please contact us on WhatsApp.','Please report the issue promptly after receiving the product.','After verification, a replacement or refund may be arranged where applicable.','Returns may not be accepted for used or damaged products.'],
+ ['Delivery is available in selected areas of Bangladesh.','Delivery charges depend on the order and delivery area.','The estimated delivery time will be shared with the customer.','Delivery may be delayed due to unforeseen circumstances.'],
+ ['You may request cancellation before the order is processed.','Cancellation may not be possible after the product has been dispatched.','To cancel an order, contact us by WhatsApp or phone.'],
+ ['Cash on Delivery is available in eligible areas.','The specified amount must be paid when the product is received.','Any additional delivery charge will be communicated when placing the order.']
+ ]}
+ };
+ const policyCopy=policyLanguage[lang],policySection=document.querySelector('.yumn-footer-policies');
+ if(policySection){
+  const heading=policySection.querySelector('h3');if(heading)heading.textContent=policyCopy.heading;
+  policySection.querySelectorAll('.yumn-footer-grid details').forEach((item,i)=>{
+   const summary=item.querySelector('summary'),content=item.querySelector('.yumn-policy-content');
+   if(summary&&policyCopy.titles[i])summary.textContent=policyCopy.titles[i];
+   if(content&&policyCopy.body[i]){
+    const lines=policyCopy.body[i],first=(i===0);
+    content.innerHTML='<h4>'+policyCopy.titles[i]+'</h4>'+(first?'<p>'+lines[0]+'</p>':'')+'<ul>'+lines.slice(first?1:0).map(line=>'<li>'+line+'</li>').join('')+'</ul>';
+   }
+  });
+ }
  const district=$('districtSelect');if(district){const selected=district.value;renderDistrictOptions();district.value=selected;if(district.value)updateThanas()}
  if(typeof renderProducts==='function')renderProducts();
  translateProductDetailsUI();

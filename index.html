@@ -417,3 +417,15 @@ document.addEventListener('animationend',function(e){
 #productGrid .product-name-details:hover{color:#8a6728;text-decoration:underline}
 #productGrid .product-name-details:focus-visible{outline:2px solid #bd9138;outline-offset:3px;border-radius:2px}
 </style>
+
+<style id="yumn-product-grid-tight-spacing">
+@media(min-width:651px){
+  #productGrid.products{
+    grid-template-columns:repeat(2,minmax(0,220px)) !important;
+    justify-content:center !important;
+    column-gap:8px !important;
+    row-gap:12px !important;
+  }
+  #productGrid>.product{width:100%;max-width:220px !important;min-width:0}
+}
+</style>

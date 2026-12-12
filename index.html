@@ -678,3 +678,25 @@ footer{background:#17140f;color:#e9dfca;padding:24px 0;text-align:center;font-si
   #productGrid .product-actions button{font-size:9px!important;min-height:40px!important}
 }
 </style>
+<style id="yumn-five-products-per-row">
+@media(min-width:651px){
+  #products .wrap{max-width:1160px!important;width:min(1160px,94%)!important}
+  #productGrid.products{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    width:100%!important;
+    justify-content:stretch!important;
+    column-gap:12px!important;
+    row-gap:16px!important;
+  }
+  #productGrid>.product{
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+}
+@media(max-width:650px){
+  #productGrid.products{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>

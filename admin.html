@@ -104,7 +104,7 @@ body.admin-page>#passwordResetModal{z-index:210!important}
 <section id="adminArea" class="hidden"><div class="dash-shell">
 <div class="dash-menu-backdrop" onclick="toggleAdminMenu(false)" aria-hidden="true"></div><aside class="dash-sidebar"><div class="dash-brand"><img class="dash-brand-logo" src="./yumn-mart-logo.png?v=614fa7bca0c0" alt="Yumn Mart Logo"><div><b>Yumn Mart</b><small>Admin Panel</small></div></div><nav class="dash-nav"><button class="active" onclick="adminScroll('dashboardHome',this)">▦ <span>Dashboard</span></button><button onclick="adminScroll('manageProducts',this)">□ <span>Products</span></button><button onclick="adminScroll('inventoryOverview',this)">▤ <span>Inventory</span></button><button onclick="adminScroll('manageOrders',this)">🛒 <span>Orders</span><i id="pendingBadge">0</i></button><button onclick="adminScroll('manageAreas',this)">⌖ <span>Delivery Areas</span></button><button onclick="openPasswordChange()">⚙ <span>Settings</span></button><button onclick="accountAction()">↪ <span>Logout</span></button></nav><div class="dash-help">Need Help?<small>Yumn Mart Support</small></div></aside>
 <div class="dash-main"><div class="dash-topbar"><button class="dash-menu" type="button" onclick="toggleAdminMenu()" aria-expanded="false" aria-label="মেনু খুলুন">☰</button><div class="dash-search"><span class="dash-search-icon" aria-hidden="true">⌕</span><input id="adminGlobalSearch" type="search" placeholder="অর্ডার বা পণ্য খুঁজুন..." oninput="searchAdminDashboard(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();searchAdminDashboard(this.value)}" aria-label="অর্ডার বা পণ্য খুঁজুন"><button class="dash-search-btn" type="button" onclick="searchAdminDashboard(document.getElementById('adminGlobalSearch').value)" aria-label="Search">খুঁজুন</button></div><div class="dash-user"><span class="dash-avatar">Y</span><b>Admin</b></div></div>
-<div class="dash-content" id="dashboardHome"><div class="dash-heading"><div><h1>Dashboard</h1><p>স্বাগতম, Admin!</p></div><span class="dash-date">সর্বশেষ অর্ডার ও বিক্রির সারাংশ</span></div>
+<div class="dash-content" id="dashboardHome"><div class="dash-heading"><div><h1>Dashboard</h1><p>স্বাগতম, Admin!</p></div><div class="dash-heading-tools"><span class="dash-date" id="dashboardRefreshStatus">সর্বশেষ অর্ডার ও বিক্রির সারাংশ</span><button type="button" class="dash-refresh-btn" id="dashboardRefreshBtn" onclick="refreshAdminDashboard()">↻ <span>Refresh Dashboard</span></button></div></div>
 <div class="dash-stats"><article class="dash-stat blue"><span>🛒</span><div><b id="statOrders">0</b><small>Total Orders</small></div></article><article class="dash-stat green"><span>👥</span><div><b id="statCustomers">0</b><small>Total Customers</small></div></article><article class="dash-stat orange"><span>৳</span><div><b id="statSales">৳0</b><small>Product Sales</small></div></article><article class="dash-stat gold"><span>🚚</span><div><b id="statDelivery">৳0</b><small>Delivery Charges</small></div></article><article class="dash-stat purple"><span>▣</span><div><b id="statProducts">0</b><small>Total Products</small></div></article></div><article class="dash-card inventory-overview" id="inventoryOverview"><div class="dash-card-head"><div><h3>▤ Inventory Overview</h3><small>Stock status from your product list</small></div><button class="dash-action" onclick="adminScroll('manageProducts',document.querySelectorAll('.dash-nav button')[2])">Manage Stock →</button></div><div class="inventory-metrics"><div><span class="inventory-dot out"></span><b id="stockOutCount">0</b><small>Out of stock</small></div><div><span class="inventory-dot low"></span><b id="stockLowCount">0</b><small>Low stock (1–5)</small></div><div><span class="inventory-dot healthy"></span><b id="stockHealthyCount">0</b><small>Healthy stock</small></div></div><div id="inventoryLowList" class="inventory-low-list"><p class="notice">পণ্যের স্টক লোড হচ্ছে...</p></div></article>
 <div class="dash-panels"><article class="dash-card sales-card"><div class="dash-card-head"><h3>▥ Sales Overview</h3><small>সাম্প্রতিক ৭ দিন</small></div><div id="salesChart" class="sales-chart"></div></article><article class="dash-card status-card"><div class="dash-card-head"><h3>◔ Order Status</h3></div><div class="status-layout"><div id="statusDonut" class="status-donut"><b id="statusTotal">0</b><small>Orders</small></div><div id="statusLegend" class="status-legend"></div></div></article></div>
 <article class="dash-card recent-card"><div class="dash-card-head"><h3>☷ Recent Orders</h3><button class="dash-action" onclick="adminScroll('manageOrders',document.querySelectorAll('.dash-nav button')[2])">View All →</button></div><div class="dash-table-wrap"><table class="dash-table"><thead><tr><th>Customer</th><th>Product</th><th>Order ID</th><th>Amount</th><th>Status</th><th>Date</th><th>Details</th></tr></thead><tbody id="recentOrders"><tr><td colspan="7">অর্ডার লোড হচ্ছে...</td></tr></tbody></table></div></article>
@@ -180,6 +180,18 @@ let globalSearchTimer;function searchAdminDashboard(value){
    setTimeout(()=>target.classList.remove('admin-search-highlight'),2200);
   },400);
  },150);
+}
+async function refreshAdminDashboard(){
+ const btn=$('dashboardRefreshBtn'),status=$('dashboardRefreshStatus');
+ if(!isAdmin)return;
+ if(btn){btn.disabled=true;btn.classList.add('is-loading');btn.querySelector('span').textContent='Refreshing...'}
+ if(status)status.textContent='তথ্য আপডেট হচ্ছে...';
+ try{
+  const results=await Promise.allSettled([loadAdminOrders(),loadAdminProducts()]);
+  const failed=results.some(r=>r.status==='rejected');
+  if(status)status.textContent=(failed?'কিছু তথ্য আপডেট হয়নি · ':'সর্বশেষ আপডেট: ')+new Date().toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});
+ }catch(err){if(status)status.textContent='আপডেট করা যায়নি';}
+ finally{if(btn){btn.disabled=false;btn.classList.remove('is-loading');btn.querySelector('span').textContent='Refresh Dashboard'}}
 }
 function adminScroll(id,button){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.dash-nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');toggleAdminMenu(false)}
 function renderInventoryOverview(){
@@ -298,5 +310,28 @@ $('year').textContent=new Date().getFullYear();
  #adminArea .dash-search-btn{font-size:0!important}
  #adminArea .dash-search-btn:after{content:"⌕";font-size:17px}
  #adminArea .inventory-metrics{grid-template-columns:1fr}
+}
+
+/* Dashboard refresh controls and finishing details */
+#adminArea .dash-heading-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+#adminArea .dash-refresh-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border:1px solid #c7a45d;border-radius:9px;background:linear-gradient(135deg,#fffaf0,#f1e3c2);color:#76551d;font-size:13px;font-weight:800;box-shadow:0 3px 10px #6b573012;transition:transform .18s,box-shadow .18s}
+#adminArea .dash-refresh-btn:hover{transform:translateY(-1px);box-shadow:0 6px 15px #6b573020}
+#adminArea .dash-refresh-btn:disabled{opacity:.7;cursor:wait}
+#adminArea .dash-refresh-btn.is-loading{pointer-events:none}
+#adminArea .dash-refresh-btn.is-loading:first-letter{display:inline-block;animation:ymDashSpin .8s linear infinite}
+@keyframes ymDashSpin{to{transform:rotate(360deg)}}
+#adminArea .dash-heading{gap:14px}
+#adminArea .dash-management{padding-top:12px}
+#adminArea .dash-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+#adminArea .dash-section-title h2{margin:0;font-size:23px;color:#342817}
+#adminArea .dash-section-title small{color:#82745d}
+#adminArea .dash-table tbody tr:hover{background:#fff9ec}
+#adminArea .dash-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#f4ead4;color:#72531d;font-size:11px;font-weight:800}
+@media(max-width:650px){
+ #adminArea .dash-heading{align-items:flex-start;flex-direction:column}
+ #adminArea .dash-heading-tools{width:100%;justify-content:space-between}
+ #adminArea .dash-refresh-btn{padding:9px 11px;font-size:12px}
+ #adminArea .dash-date{max-width:none;text-align:left}
+ #adminArea .dash-section-title h2{font-size:20px}
 }
 </style>

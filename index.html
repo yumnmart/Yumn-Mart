@@ -177,7 +177,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 <details><summary>5. Order Cancellation Policy — অর্ডার বাতিলের নিয়ম</summary><ul><li>অর্ডার প্রসেস হওয়ার আগে বাতিলের অনুরোধ করা যাবে।</li><li>পণ্য পাঠানো হয়ে গেলে বাতিল করা নাও যেতে পারে।</li><li>অর্ডার বাতিলের জন্য WhatsApp বা ফোনে যোগাযোগ করুন।</li></ul></details>
 <details><summary>6. Payment Policy — পেমেন্ট নীতিমালা</summary><ul><li>Cash on Delivery সুবিধা প্রযোজ্য এলাকায় পাওয়া যাবে।</li><li>পণ্য গ্রহণের সময় নির্ধারিত মূল্য পরিশোধ করতে হবে।</li><li>অতিরিক্ত ডেলিভারি চার্জ থাকলে অর্ডারের সময় জানানো হবে।</li></ul></details>
 <a class="yumn-policy-whatsapp" href="https://wa.me/8801717827633" target="_blank" rel="noopener">Policy বিষয়ে WhatsApp-এ যোগাযোগ করুন</a></section>
-© <span id="year"></span> Yumn Mart. All rights reserved.<br>WhatsApp Support: 01717827633</div></footer>
+<div id="footerCopyright">© <span id="year"></span> Yumn Mart. All rights reserved.<br>WhatsApp Support: 01717827633</div></div></footer>
 <div id="yumnPolicyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="yumnPolicyTitle" onclick="if(event.target===this)closeYumnPolicy()"><div class="dialog yumn-policy-dialog"><button type="button" class="yumn-policy-close" onclick="closeYumnPolicy()" aria-label="Close">×</button><h2 id="yumnPolicyTitle"></h2><div id="yumnPolicyBody"></div><a class="yumn-policy-whatsapp" href="https://wa.me/8801717827633" target="_blank" rel="noopener">WhatsApp: 01717827633</a></div></div>
 <script>
 const yumnPolicies=[
@@ -330,7 +330,7 @@ function setPageLanguage(lang){
  const adminLabels=document.querySelectorAll('#adminAuthForm label');if(adminLabels[0])adminLabels[0].textContent=t.email;if(adminLabels[1])adminLabels[1].textContent=t.password;
  const login=$('#adminAuthForm button');if(login)login.textContent=t.login;
  const aboutEyebrow=document.querySelector('#about .eyebrow');if(aboutEyebrow)aboutEyebrow.textContent=t.why;
- const foot=document.querySelector('footer .wrap');if(foot)foot.innerHTML='© <span id="year">'+new Date().getFullYear()+'</span> Yumn Mart. '+t.footer+'. <br>WhatsApp Support: 01717827633';
+ const footYear=document.querySelector('#footerCopyright #year');if(footYear)footYear.textContent=new Date().getFullYear();
  const district=$('districtSelect');if(district){const selected=district.value;renderDistrictOptions();district.value=selected;if(district.value)updateThanas()}
  if(typeof renderProducts==='function')renderProducts();
  translateProductDetailsUI();

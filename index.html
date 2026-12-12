@@ -432,18 +432,18 @@ document.addEventListener('animationend',function(e){
 
 <style id="yumn-product-grid-spacing-final">
 @media(min-width:651px){
-  #products .wrap{max-width:760px !important;width:94% !important}
+  #products .wrap{max-width:1160px !important;width:min(1160px,92%) !important}
   #productGrid.products{
-    width:100% !important;
+    width:auto !important;
     display:grid !important;
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-columns:repeat(2,230px) !important;
     justify-content:center !important;
-    column-gap:8px !important;
+    column-gap:10px !important;
     row-gap:12px !important;
   }
   #productGrid>.product{
-    width:100% !important;
-    max-width:none !important;
+    width:230px !important;
+    max-width:230px !important;
     min-width:0 !important;
     margin:0 !important;
   }

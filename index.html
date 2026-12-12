@@ -410,8 +410,8 @@ document.addEventListener('animationend',function(e){
   #productGrid .price del{font-size:10px!important}
   #productGrid .price span[style*="background:#b42318"]{font-size:9px!important;padding:2px 4px!important}
   #productGrid .product-stock-line{min-height:13px;font-size:10px;margin-bottom:5px}
-  #productGrid .product-actions{display:flex;gap:5px;margin-top:auto}
-  #productGrid .product-actions button{height:34px;min-height:34px;padding:5px 2px;font-size:10px;white-space:nowrap}
+  #productGrid .product-actions{display:flex;flex-direction:row!important;flex-wrap:nowrap;align-items:stretch;gap:5px;margin-top:auto;width:100%}
+  #productGrid .product-actions button{display:flex;flex:1 1 0;min-width:0;width:50%;height:36px;min-height:36px;align-items:center;justify-content:center;padding:4px 2px;font-size:clamp(8px,2.5vw,10px);line-height:1.15;white-space:nowrap;word-break:keep-all;overflow:hidden}
   #productGrid .product-details-btn{height:32px;min-height:32px;margin-top:6px;padding:5px 2px;font-size:10px;white-space:nowrap}
 }
 @media(max-width:360px){

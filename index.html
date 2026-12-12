@@ -392,3 +392,22 @@ document.addEventListener('animationend',function(e){
   #productGrid .product-actions button{font-size:9px}
 }
 </style>
+<style id="yumn-product-card-smaller-desktop">
+/* Smaller desktop product cards; preserve the existing mobile layout */
+@media(min-width:651px){
+  #productGrid.products{
+    grid-template-columns:repeat(auto-fit,minmax(205px,230px));
+    justify-content:center;
+    gap:14px;
+  }
+  #productGrid>.product{max-width:230px}
+  #productGrid .product-img{height:175px;flex-basis:175px}
+  #productGrid .product-info{padding:10px}
+  #productGrid .product-info h3{font-size:13px;line-height:18px;height:36px;min-height:36px;max-height:36px}
+  #productGrid .product-thumbs{height:38px;min-height:38px}
+  #productGrid .product-thumbs img{width:32px;height:32px;flex-basis:32px}
+  #productGrid .price{font-size:16px;min-height:24px}
+  #productGrid .product-actions button{height:34px;font-size:12px;padding:6px 4px}
+  #productGrid .product-details-btn{height:32px;min-height:32px;font-size:12px;padding:6px}
+}
+</style>
